@@ -1,0 +1,66 @@
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Order.Lattice.Nat
+
+/-!
+# Three-Variable Rado Boundedness (`minColours a ≤ 16`)
+
+A homogeneous three-variable linear equation `a₀ x₀ + a₁ x₁ + a₂ x₂ = 0` (`a : Fin 3 → ℤ`)
+satisfies **Rado's condition** (`RadoCondition a`) if some nonempty subset of its coefficients
+sums to zero. By Richard Rado's 1933 regularity theorem, an equation is partition regular over
+the positive integers if and only if it satisfies `RadoCondition a`.
+
+For every tuple `a : Fin k → ℤ` failing `RadoCondition a`, let `minColours a` denote the least
+number of colours `r` such that `ℕ` can be `r`-coloured without a monochromatic positive solution
+to `∑ i, a i * x i = 0`. Rado's boundedness conjecture asks whether `minColours a` is uniformly
+bounded as a function of `k`. For `k = 3`, Jacob Fox and Daniel J. Kleitman (*On Rado's
+boundedness conjecture*, J. Combin. Theory Ser. A 113 (2006), 84–100, Theorem 2) proved
+`minColours a ≤ 24` and asked for the sharp constant (Problem 1; Ben Green's Open Problem 21).
+
+The definitions `RadoCondition` and `minColours` match `Green21.RadoCondition` and
+`Green21.minColours` from `google-deepmind/formal-conjectures`
+(`FormalConjectures/GreensOpenProblems/21.lean`).
+
+This challenge states two theorems:
+1. `avoidsColoring_sixteen`: Every `a : Fin 3 → ℤ` failing `RadoCondition a` admits an explicit
+   16-colouring of `ℕ` avoiding monochromatic positive solutions (`AvoidsColoring a 16`).
+2. `minColours_le_sixteen`: Every `a : Fin 3 → ℤ` failing `RadoCondition a` satisfies
+   `minColours a ≤ 16`.
+-/
+
+@[expose] public section
+
+namespace RadoBoundedness
+
+open Finset
+
+/-- The coefficients `a₁, …, aₖ` satisfy Rado's condition if some nonempty subset sums to zero. -/
+def RadoCondition {k : ℕ} (a : Fin k → ℤ) : Prop :=
+  ∃ I : Finset (Fin k), I.Nonempty ∧ ∑ i ∈ I, a i = 0
+
+/-- There exists an `r`-colouring of `ℕ` avoiding monochromatic positive solutions to
+`∑ i, a i * x i = 0`. -/
+def AvoidsColoring {k : ℕ} (a : Fin k → ℤ) (r : ℕ) : Prop :=
+  ∃ col : ℕ → Fin r, ∀ x : Fin k → ℕ, (∀ i, 0 < x i) →
+    (∀ i j, col (x i) = col (x j)) → ∑ i, a i * (x i : ℤ) ≠ 0
+
+/-- The least number of colours required to colour `ℕ` without a monochromatic positive solution
+to `∑ i, a i * x i = 0`. -/
+noncomputable def minColours {k : ℕ} (a : Fin k → ℤ) : ℕ :=
+  sInf {r | ∃ col : ℕ → Fin r, ∀ x : Fin k → ℕ, (∀ i, 0 < x i) →
+    (∀ i j, col (x i) = col (x j)) → ∑ i, a i * (x i : ℤ) ≠ 0}
+
+/-- Every non-Rado homogeneous three-variable linear equation `a₀ x₀ + a₁ x₁ + a₂ x₂ = 0`
+admits a 16-colouring of `ℕ` without monochromatic positive solutions. -/
+theorem avoidsColoring_sixteen (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
+    AvoidsColoring a 16 := by
+  sorry
+
+/-- Every non-Rado homogeneous three-variable linear equation `a₀ x₀ + a₁ x₁ + a₂ x₂ = 0`
+satisfies `minColours a ≤ 16`, sharpening Fox–Kleitman (2006)'s 24-colour upper bound by 8. -/
+theorem minColours_le_sixteen (a : Fin 3 → ℤ) (ha : ¬ RadoCondition a) :
+    minColours a ≤ 16 := by
+  sorry
+
+end RadoBoundedness

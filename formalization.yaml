@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Three-Variable Rado Boundedness (16-Colour Upper Bound)
+  description: >-
+    Lean 4.35.0 formalization proving that every homogeneous three-variable linear equation
+    a_0 x_0 + a_1 x_1 + a_2 x_2 = 0 (a : Fin 3 -> Z) whose coefficients fail Rado's columns
+    condition admits a 16-colouring of the positive integers without monochromatic solutions
+    (minColours a <= 16). This sharpens the 2006 24-colour bound of Jacob Fox and Daniel J.
+    Kleitman (J. Combin. Theory Ser. A 113 (2006), 84-100, Theorem 2) by 8 colours and narrows
+    the known range for Rado's three-variable boundedness threshold k(1, 3) (Fox-Kleitman
+    Problem 1 / Ben Green's Open Problem 21) from [4, 24] to [4, 16]. The two compared theorems
+    in Challenge.lean establish: (1) avoidsColoring_sixteen, directly exhibiting a witnessing
+    16-colouring col : N -> Fin 16 avoiding monochromatic positive solutions; and
+    (2) minColours_le_sixteen, proving minColours a <= 16 under definitions matching
+    Green21.RadoCondition and Green21.minColours in google-deepmind/formal-conjectures.
+    The proof combines 3-fold circular p-adic colourings (packing the Fin 3 Cayley colour
+    additively into a circular valuation block colouring) with multi-scale logarithmic
+    16-colourings and exact integer contradictions, with no small-case enumeration or
+    brute-force search. The lower bound minColours ![1, 2, -5] >= 4 (Guy, cited in
+    Fox-Kleitman 2006, p. 2) is an external literature fact and is not formalized in Lean here.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05D10
+  - 11B75
+sources:
+- title: >-
+    16-colour upper bound for three-variable Rado boundedness via 3-fold circular p-adic
+    colourings and multi-scale logarithmic colourings
+  type: original-proof
+  relationship: other
+  note: >-
+    Strengthens Fox-Kleitman (2006)'s 24-colour upper bound to 16 colours by replacing the
+    direct product of a valuation colouring and a 3-colouring of (Z/p^{e+1}Z)^x with a 3-fold
+    circular additive packing n |-> ((3 * v_p(n)) / A + C_1(u_p(n))) mod M (raising the
+    valuation thresholds in Lemmas 5 and 6 to 3 L <= (M - 3) d and (M - 3) L <= (M - 6) C),
+    combined with multi-scale logarithmic 16-colourings n |-> floor(log_R n) mod 16 and exact
+    integer product contradictions closing all remaining bounded-ratio regimes.
+- title: On Rado's boundedness conjecture
+  authors:
+  - Jacob Fox
+  - Daniel J. Kleitman
+  year: 2006
+  location: https://doi.org/10.1016/j.jcta.2005.05.002
+  type: paper
+  relationship: background
+  note: >-
+    Published in J. Combin. Theory Ser. A 113 (2006), 84-100. Proves the 24-colour upper bound
+    for non-Rado three-variable linear equations (Theorem 2, over Q \ {0}), poses Problem 1
+    asking for the sharp constant k(1, 3), and cites Guy's lower bound minColours ![1, 2, -5] >= 4
+    (p. 2; external literature fact not formalized here).
+- title: Ben Green's Open Problem 21 (Formal Conjectures)
+  authors:
+  - Ben Green
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/21.lean
+  type: formalization
+  relationship: background
+  note: >-
+    Defines Green21.RadoCondition and Green21.minColours and states both the 24-colour bound
+    (Green21.green_21.variants.fox_kleitman) and the open sharp-constant problem
+    (Green21.green_21.variants.fox_kleitman_sharp). Challenge.lean matches these definitions
+    verbatim (up to the explicit (x i : Z) cast).
+- title: Rado Numbers and SAT Computations
+  authors:
+  - Aaron Chang
+  - Jesus A. De Loera
+  - William J. Wesley
+  year: 2022
+  location: https://arxiv.org/abs/2210.03262
+  type: paper
+  relationship: background
+  note: >-
+    Preprint arXiv:2210.03262 (October 2022). Its introduction explicitly confirms that as of
+    2022 it was not known whether 24 is the best possible bound and that there were no known
+    examples of a nonregular homogeneous three-variable linear equation that is 4-regular. All 27
+    OpenAlex citing works of Fox-Kleitman (2006) were checked with no prior improvement below 24
+    found (3 dissertations from 2009, 2013, and 2014 remain unread).
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/22a9a8fc9668077dae2d45161481c759ca309def/TruthMines/RadoBoundedness
+  relationship: upstream development
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (commit 22a9a8f) from which
+    this standalone Lean 4.35.0 module-system package was extracted and adapted for Palomar
+    Comparator verification.
+- id: https://github.com/lefttosolve2/open-math-agents
+  relationship: related prior formalization
+  note: >-
+    Existing Lean formalization of Fox-Kleitman's 24-colour upper bound. Our package proves the
+    strictly stronger 16-colour upper bound (8 fewer colours), with minColours_le_twentyFour
+    included as an immediate corollary in RadoBoundedness/MainBound.lean.
+- id: https://github.com/yooeonwoo/green-open-problem-21-lean
+  relationship: related prior formalization
+  note: >-
+    Existing Lean formalization of Fox-Kleitman's 24-colour upper bound for Ben Green's Open
+    Problem 21. Our package proves the strictly stronger 16-colour upper bound (8 fewer colours).
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of the two compared theorems in Challenge.lean
+    (avoidsColoring_sixteen and minColours_le_sixteen) using only standard axioms
+    [propext, Classical.choice, Quot.sound], plus the immediate corollary minColours_le_twentyFour
+    in RadoBoundedness/MainBound.lean. Proves the uniform 16-colour upper bound over positive
+    integers for all non-Rado three-variable homogeneous linear equations. Does not determine the
+    exact sharp value of k(1, 3) in [4, 16], does not formalize the literature lower bound
+    minColours ![1, 2, -5] >= 4 (Guy, cited in Fox-Kleitman 2006), and does not address equations
+    in four or more variables.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 4 Neon
+    - Claude Code
+    framework: Antigravity and Claude Code coding agents
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, independent AI audit, and port to
+      Lean 4.35.0 module syntax under human supervision.
+  notes: >-
+    Initial proof development and Lean 4.33.1 formalization were produced by Antigravity under
+    supervision of tomato414941, independently audited by Claude Code (clean build, statement
+    alignment against FormalConjectures/GreensOpenProblems/21.lean, and axiom verification), and
+    ported to standalone Lean 4.35.0 module syntax for Palomar Comparator verification.
+fidelity:
+  divergences: >-
+    RadoCondition and minColours match Green21.RadoCondition and Green21.minColours in
+    google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/21.lean) verbatim
+    with an explicit (x i : Z) cast. Note that Fox and Kleitman (2006, Theorem 2) proved
+    24-colourability over Q \ {0}, whereas the logarithmic colourings in ArchimedeanColoring.lean
+    colour positive integers N_{>0}, matching Green21.minColours and the integer threshold
+    k(1, 3). AvoidsColoring a 16 is additionally compared alongside minColours a <= 16 to witness
+    non-vacuity of the sInf directly.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Claude Code independent build, statement-alignment, and axiom audit
+  - Antigravity standalone packaging and literature audit
+  notes: >-
+    No independent human mathematical peer review has been performed; tomato414941 supervised the
+    workflow as responsible author and maintainer. Independent AI review checked Challenge
+    definitions and quantifiers against FormalConjectures/GreensOpenProblems/21.lean, verified
+    zero-sorry status and standard axioms [propext, Classical.choice, Quot.sound], and checked
+    literature attribution including the unformalized status of Guy's lower bound.
+alignment:
+  namespace: RadoBoundedness
+  statements:
+  - source: Explicit 16-colouring avoiding monochromatic positive solutions for non-Rado three-variable linear equations
+    lean: RadoBoundedness.avoidsColoring_sixteen
+    module: Challenge
+    status: proved
+    note: >-
+      Proves that for every a : Fin 3 -> Z failing RadoCondition a, there exists a 16-colouring
+      col : N -> Fin 16 with no monochromatic positive solution to sum_i a_i x_i = 0.
+  - source: Improved upper bound for Fox-Kleitman (2006) Problem 1 / Ben Green's Open Problem 21 (sharpening 24 to 16)
+    lean: RadoBoundedness.minColours_le_sixteen
+    module: Challenge
+    status: proved
+    note: >-
+      Proves that for every a : Fin 3 -> Z failing RadoCondition a, minColours a <= 16.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
