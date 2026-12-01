@@ -29,10 +29,11 @@ The two compared theorems in `comparator.json` are:
 - `RadoBoundedness/MainBound.lean`: normalization to coprime sorted triples with `0 < a₁`, exact integer contradictions against the three `p`-adic product inequalities across all remaining bounded-ratio regimes, and the top-level theorems `avoidsColoring_sixteen`, `minColours_le_sixteen`, and `minColours_le_twentyFour`.
 - `comparator.json`: Palomar Comparator configuration.
 - `formalization.yaml`: structured provenance, scope, automation, and review metadata (`version: v0.4`).
+- `PROOF.md`: self-contained mathematical proof note with Lean declaration cross-references.
 
 ## Proof overview
 
-The improvement from `24` to `16` comes from two structural tightenings over Fox–Kleitman (2006):
+See [PROOF.md](PROOF.md) for a self-contained mathematical exposition of the complete proof. The improvement from `24` to `16` comes from two structural tightenings over Fox–Kleitman (2006):
 
 1. **3-fold circular `p`-adic colourings (`RadoBoundedness/PadicColoring.lean`):** Instead of taking a direct product of a valuation colouring with a 3-colouring of `(ℤ / p^{e+1} ℤ)ˣ` (which multiplies the palette size by 3), we pack the `Fin 3` Cayley colour additively into a circular block colouring `n ↦ ((3 * v_p(n)) / A + C₁(u_p(n))) mod M`. This raises the valuation tolerance to `3 L ≤ (M - 3) d` (Lemma 5) and `(M - 3) L ≤ (M - 6) C` (Lemma 6). At `M = 16`, failure at every prime `p` yields three exact integer product inequalities linking `|aᵢ|`, `|aᵢ + aⱼ|`, and `|a₁ + a₂ + a₃|`.
 2. **Multi-scale logarithmic 16-colourings (`RadoBoundedness/ArchimedeanColoring.lean`) and integer contradictions (`RadoBoundedness/MainBound.lean`):** Choosing the logarithmic base `R > 1` adaptively (including overlapping covering families with step `+16` in the exponent) eliminates all triples outside narrow bounded-ratio bands in the mixed-sign regimes. Every remaining band, together with the sub-additive two-positive regime, contradicts one of the three `p`-adic product inequalities by exact integer arithmetic.
