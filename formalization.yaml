@@ -8,8 +8,10 @@ project:
     condition admits a 16-colouring of the positive integers without monochromatic solutions
     (minColours a <= 16). This sharpens the 2006 24-colour bound of Jacob Fox and Daniel J.
     Kleitman (J. Combin. Theory Ser. A 113 (2006), 84-100, Theorem 2) by 8 colours and narrows
-    the known range for Rado's three-variable boundedness threshold k(1, 3) (Fox-Kleitman
-    Problem 1 / Ben Green's Open Problem 21) from [4, 24] to [4, 16]. The two compared theorems
+    the known range for the sharp homogeneous three-variable boundedness threshold (Ben Green's
+    Open Problem 21 / Green21.green_21.variants.fox_kleitman_sharp) from [4, 24] to [4, 16];
+    Fox-Kleitman's Problem 1 concerns the general threshold k(1, 3) in [4, 36] including
+    inhomogeneous equations, whose upper bound 36 is unchanged. The two compared theorems
     in Challenge.lean establish: (1) avoidsColoring_sixteen, directly exhibiting a witnessing
     16-colouring col : N -> Fin 16 avoiding monochromatic positive solutions; and
     (2) minColours_le_sixteen, proving minColours a <= 16 under definitions matching
@@ -17,7 +19,7 @@ project:
     The proof combines 3-fold circular p-adic colourings (packing the Fin 3 Cayley colour
     additively into a circular valuation block colouring) with multi-scale logarithmic
     16-colourings and exact integer contradictions, with no small-case enumeration or
-    brute-force search. The lower bound minColours ![1, 2, -5] >= 4 (Guy, cited in
+    brute-force search. The lower bound minColours ![1, 2, -5] >= 4 (Guy 1994, E14, cited in
     Fox-Kleitman 2006, p. 2) is an external literature fact and is not formalized in Lean here.
   authors:
   - tomato414941
@@ -49,14 +51,15 @@ sources:
   - Jacob Fox
   - Daniel J. Kleitman
   year: 2006
-  location: https://doi.org/10.1016/j.jcta.2005.05.002
+  location: https://doi.org/10.1016/j.jcta.2005.07.004
   type: paper
   relationship: background
   note: >-
     Published in J. Combin. Theory Ser. A 113 (2006), 84-100. Proves the 24-colour upper bound
-    for non-Rado three-variable linear equations (Theorem 2, over Q \ {0}), poses Problem 1
-    asking for the sharp constant k(1, 3), and cites Guy's lower bound minColours ![1, 2, -5] >= 4
-    (p. 2; external literature fact not formalized here).
+    for non-Rado three-variable homogeneous linear equations over the positive integers (and even
+    the nonzero rationals, Theorem 2), poses Problem 1 for the general threshold k(1, 3) in
+    [4, 36] including inhomogeneous equations, and cites Guy's lower bound
+    minColours ![1, 2, -5] >= 4 (Guy 1994, E14; Fox-Kleitman p. 2; not formalized here).
 - title: Ben Green's Open Problem 21 (Formal Conjectures)
   authors:
   - Ben Green
@@ -70,7 +73,7 @@ sources:
     verbatim (up to the explicit (x i : Z) cast).
 - title: Rado Numbers and SAT Computations
   authors:
-  - Aaron Chang
+  - Yuan Chang
   - Jesus A. De Loera
   - William J. Wesley
   year: 2022
@@ -78,11 +81,11 @@ sources:
   type: paper
   relationship: background
   note: >-
-    Preprint arXiv:2210.03262 (October 2022). Its introduction explicitly confirms that as of
-    2022 it was not known whether 24 is the best possible bound and that there were no known
-    examples of a nonregular homogeneous three-variable linear equation that is 4-regular. All 27
-    OpenAlex citing works of Fox-Kleitman (2006) were checked with no prior improvement below 24
-    found (3 dissertations from 2009, 2013, and 2014 remain unread).
+    Preprint arXiv:2210.03262 (October 2022). Its introduction notes that it is not known whether
+    24 is the best possible bound and that there are no known examples of a nonregular homogeneous
+    three-variable linear equation that is 4-regular. All 27 OpenAlex citing works of Fox-Kleitman
+    (2006) were checked with no prior improvement below 24 found (3 dissertations from 2009, 2013,
+    and 2014 remain unread).
 related_formalizations:
 - id: https://github.com/tomato414941/truth-mines/tree/22a9a8fc9668077dae2d45161481c759ca309def/TruthMines/RadoBoundedness
   relationship: upstream development
@@ -108,9 +111,10 @@ status:
     [propext, Classical.choice, Quot.sound], plus the immediate corollary minColours_le_twentyFour
     in RadoBoundedness/MainBound.lean. Proves the uniform 16-colour upper bound over positive
     integers for all non-Rado three-variable homogeneous linear equations. Does not determine the
-    exact sharp value of k(1, 3) in [4, 16], does not formalize the literature lower bound
-    minColours ![1, 2, -5] >= 4 (Guy, cited in Fox-Kleitman 2006), and does not address equations
-    in four or more variables.
+    exact sharp homogeneous bound in [4, 16], does not change the inhomogeneous upper bound
+    k(1, 3) <= 36 of Fox-Kleitman Problem 1, does not formalize the literature lower bound
+    minColours ![1, 2, -5] >= 4 (Guy 1994, E14, cited in Fox-Kleitman 2006), and does not address
+    equations in four or more variables.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -137,9 +141,9 @@ fidelity:
     RadoCondition and minColours match Green21.RadoCondition and Green21.minColours in
     google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/21.lean) verbatim
     with an explicit (x i : Z) cast. Note that Fox and Kleitman (2006, Theorem 2) proved
-    24-colourability over Q \ {0}, whereas the logarithmic colourings in ArchimedeanColoring.lean
-    colour positive integers N_{>0}, matching Green21.minColours and the integer threshold
-    k(1, 3). AvoidsColoring a 16 is additionally compared alongside minColours a <= 16 to witness
+    24-colourability of the positive integers (and even the nonzero rationals), whereas the
+    logarithmic colourings in ArchimedeanColoring.lean colour the positive integers N_{>0},
+    matching Green21.minColours. AvoidsColoring a 16 is additionally compared alongside minColours a <= 16 to witness
     non-vacuity of the sInf directly.
 review:
   status: agent-reviewed
@@ -162,7 +166,7 @@ alignment:
     note: >-
       Proves that for every a : Fin 3 -> Z failing RadoCondition a, there exists a 16-colouring
       col : N -> Fin 16 with no monochromatic positive solution to sum_i a_i x_i = 0.
-  - source: Improved upper bound for Fox-Kleitman (2006) Problem 1 / Ben Green's Open Problem 21 (sharpening 24 to 16)
+  - source: Improved upper bound for Ben Green's Open Problem 21 / Fox-Kleitman (2006) Theorem 2 (sharpening 24 to 16 for homogeneous three-variable equations)
     lean: RadoBoundedness.minColours_le_sixteen
     module: Challenge
     status: proved

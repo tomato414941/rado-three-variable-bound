@@ -8,15 +8,18 @@ public import Mathlib.Order.Lattice.Nat
 
 A homogeneous three-variable linear equation `a₀ x₀ + a₁ x₁ + a₂ x₂ = 0` (`a : Fin 3 → ℤ`)
 satisfies **Rado's condition** (`RadoCondition a`) if some nonempty subset of its coefficients
-sums to zero. By Richard Rado's 1933 regularity theorem, an equation is partition regular over
-the positive integers if and only if it satisfies `RadoCondition a`.
+sums to zero. By Richard Rado's 1933 regularity theorem, an equation with nonzero coefficients is
+partition regular over the positive integers if and only if it satisfies `RadoCondition a`.
 
 For every tuple `a : Fin k → ℤ` failing `RadoCondition a`, let `minColours a` denote the least
 number of colours `r` such that `ℕ` can be `r`-coloured without a monochromatic positive solution
 to `∑ i, a i * x i = 0`. Rado's boundedness conjecture asks whether `minColours a` is uniformly
 bounded as a function of `k`. For `k = 3`, Jacob Fox and Daniel J. Kleitman (*On Rado's
 boundedness conjecture*, J. Combin. Theory Ser. A 113 (2006), 84–100, Theorem 2) proved
-`minColours a ≤ 24` and asked for the sharp constant (Problem 1; Ben Green's Open Problem 21).
+`minColours a ≤ 24` for the positive integers (and even the nonzero rationals); Ben Green's Open
+Problem 21 (`green_21.variants.fox_kleitman_sharp`) asks for the sharp constant in the homogeneous
+case, whereas Fox–Kleitman's Problem 1 concerns the general threshold `k(1, 3) ∈ [4, 36]`
+including inhomogeneous equations.
 
 The definitions `RadoCondition` and `minColours` match `Green21.RadoCondition` and
 `Green21.minColours` from `google-deepmind/formal-conjectures`

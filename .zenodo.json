@@ -1,0 +1,31 @@
+{
+  "title": "Three-Variable Rado Boundedness (16-Colour Upper Bound in Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization and self-contained mathematical proof (PROOF.md) showing that every non-Rado homogeneous three-variable linear equation a_0 x_0 + a_1 x_1 + a_2 x_2 = 0 admits a 16-colouring of the positive integers avoiding monochromatic solutions (minColours a <= 16), sharpening the 24-colour bound of Fox and Kleitman (2006, Theorem 2) by 8 colours using only standard Lean axioms.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Ramsey theory",
+    "Rado's boundedness conjecture",
+    "Fox-Kleitman",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.jcta.2005.07.004",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2210.03262",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}

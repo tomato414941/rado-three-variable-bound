@@ -6,7 +6,7 @@ This note gives a self-contained mathematical proof of the uniform 16-colour upp
 
 ## 1. Statement and Context
 
-Let $a = (a_0, a_1, a_2) \in \mathbb{Z}^3$. We say that $a$ satisfies **Rado's condition** (`RadoBoundedness.RadoCondition`) if some nonempty subset $I \subseteq \{0, 1, 2\}$ has $\sum_{i \in I} a_i = 0$. By Rado's regularity theorem (1933), the homogeneous equation
+Let $a = (a_0, a_1, a_2) \in \mathbb{Z}^3$. We say that $a$ satisfies **Rado's condition** (`RadoBoundedness.RadoCondition`) if some nonempty subset $I \subseteq \{0, 1, 2\}$ has $\sum_{i \in I} a_i = 0$. By Rado's regularity theorem (1933), for nonzero coefficients $a_0, a_1, a_2$, the homogeneous equation
 $$a_0 x_0 + a_1 x_1 + a_2 x_2 = 0$$
 is partition regular over $\mathbb{N}_{>0}$ if and only if $a$ satisfies Rado's condition.
 
@@ -16,7 +16,7 @@ $$\mathrm{minColours}(a) := \inf \{r \in \mathbb{N} : \mathrm{AvoidsColoring}(a,
 **Theorem 1** (*Lean:* `RadoBoundedness.avoidsColoring_sixteen`, `RadoBoundedness.minColours_le_sixteen`).
 *For every $a = (a_0, a_1, a_2) \in \mathbb{Z}^3$ failing Rado's condition, there exists a $16$-colouring of $\mathbb{N}$ avoiding monochromatic positive solutions to $a_0 x_0 + a_1 x_1 + a_2 x_2 = 0$. In particular, $\mathrm{minColours}(a) \le 16$.*
 
-Fox and Kleitman (2006, Theorem 2) proved $\mathrm{minColours}(a) \le 24$ (over $\mathbb{Q} \setminus \{0\}$) and asked for the sharp uniform bound $k(1, 3)$ (Problem 1; also Ben Green's Open Problem 21). Chang, De Loera, and Wesley (2022) confirmed that $24$ remained the best known upper bound. Theorem 1 reduces this upper bound by $8$ colours, and immediately recovers $\mathrm{minColours}(a) \le 24$ (*Lean:* `RadoBoundedness.minColours_le_twentyFour`). Combined with Guy's lower bound $\mathrm{minColours}(1, 2, -5) \ge 4$ (cited in Fox–Kleitman 2006, p. 2; an external literature fact not formalized in Lean here), this narrows the known range for $k(1, 3)$ from $[4, 24]$ to $[4, 16]$. Note that our logarithmic colourings in Section 4 colour $\mathbb{N}_{>0}$ rather than $\mathbb{Q} \setminus \{0\}$, matching `Green21.minColours` and the integer threshold $k(1, 3)$.
+Fox and Kleitman (2006, Theorem 2) proved that every nonregular three-variable homogeneous linear equation avoids monochromatic solutions for some $24$-colouring of the positive integers (or even the nonzero rationals), giving $\mathrm{minColours}(a) \le 24$. Ben Green's Open Problem 21 (`Green21.green_21.variants.fox_kleitman_sharp`) asks for the sharp uniform upper bound on $\mathrm{minColours}(a)$ over homogeneous three-variable equations. Chang, De Loera, and Wesley (2022) noted in their introduction that it is not known whether $24$ is best possible, nor whether any nonregular homogeneous three-variable equation is $4$-regular. Theorem 1 reduces this homogeneous upper bound by $8$ colours, and immediately recovers $\mathrm{minColours}(a) \le 24$ (*Lean:* `RadoBoundedness.minColours_le_twentyFour`). Combined with Guy's lower bound $\mathrm{minColours}(1, 2, -5) \ge 4$ (Guy, *Unsolved Problems in Number Theory*, 1994, E14, cited in Fox–Kleitman 2006, p. 2: every $3$-colouring of $\{1, \dots, 45\}$ contains a monochromatic solution to $x + 2y - 5z = 0$; an external literature fact not formalized in Lean here), this narrows the known range for the sharp homogeneous three-variable threshold from $[4, 24]$ to $[4, 16]$. By contrast, Fox–Kleitman's Problem 1 (Section 6.3) concerns the general threshold $k(1, 3) \in [4, 36]$ including inhomogeneous equations (with $36$ from their Theorem 3(1)), whose upper bound $36$ is not changed by our homogeneous result. Note also that our logarithmic colourings in Section 4 colour $\mathbb{N}_{>0}$ rather than $\mathbb{Q} \setminus \{0\}$, matching `Green21.minColours`.
 
 ---
 
@@ -235,8 +235,8 @@ This exhausts all cases and completes the proof of Theorem 1. $\blacksquare$
 
 ## 7. References & Verification Note
 
-- J. Fox and D. J. Kleitman, *On Rado's boundedness conjecture*, J. Combin. Theory Ser. A **113** (2006), 84–100. [DOI: 10.1016/j.jcta.2005.05.002](https://doi.org/10.1016/j.jcta.2005.05.002)
-- A. Chang, J. A. De Loera, and W. J. Wesley, *Rado Numbers and SAT Computations*, arXiv:2210.03262 (2022). [arXiv:2210.03262](https://arxiv.org/abs/2210.03262)
+- J. Fox and D. J. Kleitman, *On Rado's boundedness conjecture*, J. Combin. Theory Ser. A **113** (2006), 84–100. [DOI: 10.1016/j.jcta.2005.07.004](https://doi.org/10.1016/j.jcta.2005.07.004)
+- Y. Chang, J. A. De Loera, and W. J. Wesley, *Rado Numbers and SAT Computations*, arXiv:2210.03262 (2022). [arXiv:2210.03262](https://arxiv.org/abs/2210.03262)
 - B. Green, *Open Problem 21*, formalized in `google-deepmind/formal-conjectures` (`FormalConjectures/GreensOpenProblems/21.lean`).
 
 **Verification & disclosure.** The complete formalization in `Challenge.lean`, `Solution.lean`, and `RadoBoundedness/*.lean` compiles sorry-free under Lean `v4.35.0` using only the standard axioms (`propext`, `Quot.sound`, `Classical.choice`) and is configured for 6-kernel verification via Palomar Comparator (`comparator.json`). The proof and Lean formalization were developed with AI assistance under human supervision and have been reviewed by automated agents; they have not yet undergone independent human peer review.
