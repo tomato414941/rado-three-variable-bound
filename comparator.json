@@ -2,8 +2,12 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "RadoBoundedness.avoidsColoring_twelve",
+    "RadoBoundedness.minColours_le_twelve",
     "RadoBoundedness.avoidsColoring_sixteen",
-    "RadoBoundedness.minColours_le_sixteen"
+    "RadoBoundedness.minColours_le_sixteen",
+    "RadoBoundedness.avoidsColoring_four_of_coeff_le_eight",
+    "RadoBoundedness.minColours_le_four_of_coeff_le_eight"
   ],
   "definition_names": [],
   "permitted_axioms": [

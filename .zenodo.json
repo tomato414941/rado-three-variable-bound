@@ -1,6 +1,6 @@
 {
-  "title": "Three-Variable Rado Boundedness (16-Colour Upper Bound in Lean 4)",
-  "description": "Machine-checked Lean 4.35.0 formalization and self-contained mathematical proof (PROOF.md) showing that every non-Rado homogeneous three-variable linear equation a_0 x_0 + a_1 x_1 + a_2 x_2 = 0 admits a 16-colouring of the positive integers avoiding monochromatic solutions (minColours a <= 16), sharpening the 24-colour bound of Fox and Kleitman (2006, Theorem 2) by 8 colours using only standard Lean axioms.",
+  "title": "Three-Variable Rado Boundedness (12-Colour Upper Bound and 4-Colour Bound for Coefficients <= 8 in Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization and self-contained mathematical proof (PROOF.md) establishing two results on non-Rado homogeneous three-variable linear equations a_0 x_0 + a_1 x_1 + a_2 x_2 = 0 over the positive integers: (1) every such equation admits a 12-colouring avoiding monochromatic solutions (minColours a <= 12), halving the 24-colour bound of Fox and Kleitman (2006, Theorem 2); and (2) every such equation with nonzero coefficients of absolute value at most 8 admits a 4-colouring (minColours a <= 4), extending the range of Chang, De Loera, and Wesley (2022) from 5 to 8. Verified using only standard Lean axioms.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
